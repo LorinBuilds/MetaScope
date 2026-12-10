@@ -1,87 +1,153 @@
 # MetaScope
 
-MetaScope is a Windows desktop application for reading, editing, removing, and exporting file metadata.
+**Explore the hidden metadata inside your files.**
 
-## Supported Formats
+MetaScope is a Windows desktop application for viewing, analyzing, and managing metadata across different file formats. It provides a simple graphical interface to inspect file information without requiring command-line tools.
 
-- **Images:** JPG, JPEG, TIFF, WebP, PNG, HEIC, HEIF
-- **Documents:** PDF, DOCX, DOCM, XLSX, XLSM, PPTX, PPTM
-- **Audio:** MP3, FLAC, M4A, OGG, WAV
-- **Video:** MP4, MOV, MKV, AVI, WEBM, WMV, FLV, M4V
+## Screenshots
+
+### Main Window
+
+![MetaScope Main Window](assets/screenshots/Main%20Window.png)
+
+### Excel Metadata
+
+![MetaScope Excel Metadata](assets/screenshots/Excel%20Metadata.png)
+
+## Features
+
+- View and inspect metadata from multiple file formats.
+- Simple and user-friendly graphical interface.
+- Support for image, document, audio, and video files.
+- Export metadata to Excel.
+- Save a copy of files when needed.
+- Delete metadata where supported by the file format.
+- Windows installer for easy installation.
+
+## Supported File Formats
+
+| Category | Supported Formats |
+|---|---|
+| Images | JPG, JPEG, PNG, TIFF, WebP, HEIC, HEIF |
+| Documents | PDF, DOCX, DOCM, XLSX, XLSM, PPTX, PPTM |
+| Audio | MP3, FLAC, M4A, OGG, WAV |
+| Video | MP4, MOV, MKV, AVI, WEBM, WMV, FLV, M4V |
+
+*Metadata availability depends on the file format and the information stored in the file.*
 
 ## Download
 
-The prebuilt Windows executable is available from the project's GitHub Releases page.
+Download the latest Windows release:
 
-- **[Download the latest Windows version](https://github.com/OWNER/REPOSITORY/releases/latest)**
+**[MetaScope 1.0.0 – GitHub Releases](https://github.com/LorinBuilds/MetaScope/releases/tag/v1.0.0)**
 
-The executable is published as a Release asset and is not stored in the repository's root directory.
+Download the installer from the Assets section of the release page and run it to install MetaScope.
 
-For users who prefer to build the application themselves, follow the instructions below.
+## Installation from Source
 
-## Build a Windows EXE
+### Requirements
 
-Build the executable on Windows. PyInstaller does not cross-compile Windows applications.
+- Windows
+- Python 3.11 or later
+- Dependencies listed in `requirements.txt`
 
-1. Install 64-bit Python 3.11 or 3.12.
-2. Open the project folder in File Explorer.
-3. Double-click `build_windows.bat`, or run these commands from the project directory:
+### Setup
 
-   ```bat
-   py -3 -m venv .venv
-   .venv\Scripts\python.exe -m pip install --upgrade pip
-   .venv\Scripts\python.exe -m pip install -r requirements.txt
-   .venv\Scripts\python.exe build_exe.py
-   ```
+Clone the repository:
 
-4. The single-file executable will be created at:
+```bash
+git clone https://github.com/LorinBuilds/MetaScope.git
+cd MetaScope
+```
 
-   ```text
-   dist\MetaScope.exe
-   ```
+Create a virtual environment and install dependencies:
 
-The build script resolves paths relative to its own location, so it can be launched from any working directory. It also preserves the maintained `MetaScope.spec` file.
+```bash
+py -3 -m venv .venv
+.venv\Scripts\python.exe -m pip install --upgrade pip
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
-## Create the Windows Installer
+Run the application:
 
-MetaScope uses Inno Setup 7.1.1 (64-bit) to create its Windows installer.
+```bash
+.venv\Scripts\python.exe main.py
+```
+
+## Building the Windows Executable
+
+MetaScope uses PyInstaller to package the application.
+
+Build the executable on Windows:
+
+```bash
+.venv\Scripts\python.exe build_exe.py
+```
+
+The executable will be generated in:
+
+```text
+dist\MetaScope.exe
+```
+
+The project also includes `MetaScope.spec` for PyInstaller configuration.
+
+## Creating the Windows Installer
+
+MetaScope uses Inno Setup to create its Windows installer.
 
 1. Build `dist\MetaScope.exe` first.
 2. Open `installer\MetaScope.iss` with Inno Setup Compiler.
-3. Press **Compile**.
-4. The installer will be created at:
+3. Compile the installer.
+4. The installer will be generated in the configured output directory.
 
-   ```text
-   release\MetaScope-Setup-1.0.0-x64.exe
-   ```
+The installer can provide:
 
-The installer provides:
-
-- A Windows installation wizard
+- Windows installation wizard
 - Start Menu shortcut
 - Optional Desktop shortcut
 - Uninstaller registration
 
 ## Optional FFmpeg Support
 
-Video metadata removal for formats that require FFmpeg depends on `ffmpeg.exe`.
+Some video metadata operations may require FFmpeg.
 
-You can provide FFmpeg in either of these ways:
-
-- Place `ffmpeg.exe` in the project's `tools` folder before building the installer. The Inno Setup script includes it when present.
-- Install FFmpeg separately and add it to your Windows PATH.
-
-The application also checks for `ffmpeg.exe` beside the installed application.
-
-Only obtain FFmpeg from its official project distribution sources.
+You can install FFmpeg separately and add it to your Windows PATH. Check the application and installer configuration for any additional FFmpeg requirements.
 
 ## Important Notes
 
-- **Save As** creates a copy of the file; it does not, by itself, edit metadata.
-- Metadata removal can permanently modify files. Keep backups of important originals.
-- Test the executable and installer on a clean Windows machine before distributing them.
-- Download prebuilt versions only from the project's official GitHub Releases page.
+- Metadata availability varies depending on the file format and source file.
+- Saving a file as a copy does not necessarily modify the original file's metadata.
+- Deleting metadata may modify the original file. Always keep a backup before performing metadata deletion.
+- Test the executable and installer before distributing them.
+
+## Project Structure
+
+```text
+MetaScope/
+├── assets/
+│   ├── icons/
+│   └── screenshots/
+├── installer/
+├── scripts/
+├── src/
+│   ├── core/
+│   ├── gui/
+│   ├── handlers/
+│   └── utils/
+├── tests/
+├── main.py
+├── build_exe.py
+├── MetaScope.spec
+├── requirements.txt
+├── README.md
+└── README.fa.md
+```
 
 ## License
 
-See the repository's `LICENSE` file for licensing information.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+---
+
+Developed by **[LorinBuilds](https://github.com/LorinBuilds)**.
